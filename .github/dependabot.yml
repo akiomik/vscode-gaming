@@ -9,12 +9,39 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Wait a week after a release before proposing it, so a broken or
+    # compromised version is usually found first. Security updates are not
+    # delayed.
+    cooldown:
+      default-days: 7
     ignore:
       # `@types/vscode` is the API of the oldest VS Code the extension supports, which is what
       # `engines.vscode` declares, so the two only ever move together. On its own an update makes
       # the extension unpackageable, and would offer APIs that the supported VS Code has not got.
       - dependency-name: "@types/vscode"
+    groups:
+      # Minor and patch updates arrive together; a major update stays in its
+      # own pull request so it can be judged on its own.
+      production-dependencies:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+      development-dependencies:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "weekly"
+    # Wait a week after a release before proposing it, so a broken or
+    # compromised version is usually found first. Security updates are not
+    # delayed.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
