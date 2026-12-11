@@ -94,7 +94,7 @@
   },
   "overrides": {
     "diff": "^8.0.4",
-    "serialize-javascript": "^7.0.7"
+    "serialize-javascript": "^7.1.5"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.6",
